@@ -11,7 +11,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 APP_ID="io.github.m_n_sakib_dev.DBHouse"
 PKG="dbhouse"
 VERSION="$(PYTHONPATH="$ROOT/src" python3 -c 'import dbhouse; print(dbhouse.__version__)')"
-MAINTAINER="${DEB_MAINTAINER:-m-n-sakib-dev <m-n-sakib-dev@users.noreply.github.com>}"
+MAINTAINER="${DEB_MAINTAINER:-Md Nazmul Sakib <m-n-sakib-dev@users.noreply.github.com>}"
 DIST="$ROOT/dist"
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT

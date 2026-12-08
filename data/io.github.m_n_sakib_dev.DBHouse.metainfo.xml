@@ -4,9 +4,9 @@
   <name>DB House</name>
   <summary>Local development databases with one click</summary>
   <metadata_license>CC0-1.0</metadata_license>
-  <!-- TODO: set project_license once a license is chosen -->
+  <project_license>MIT</project_license>
   <developer id="io.github.m_n_sakib_dev">
-    <name>m-n-sakib-dev</name>
+    <name>Md Nazmul Sakib</name>
   </developer>
   <description>
     <p>

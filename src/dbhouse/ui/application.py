@@ -108,11 +108,11 @@ class Application(Adw.Application):
             application_name=APP_NAME,
             application_icon=APP_ID,
             version=__version__,
-            developer_name="DB House contributors",
+            developer_name="Md Nazmul Sakib",
             comments="Install, start and stop local development databases with one click. "
                      "Each database runs in its own Docker container with a memory limit.",
             website=WEBSITE,
             issue_url=ISSUES,
-            license_type=Gtk.License.UNKNOWN,
+            license_type=Gtk.License.MIT_X11,
         )
         about.present(self.props.active_window)

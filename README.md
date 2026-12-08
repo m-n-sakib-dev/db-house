@@ -139,3 +139,8 @@ tests/               unit tests
 To add a database engine, add an `Engine` entry in
 [`src/dbhouse/engines.py`](src/dbhouse/engines.py). The UI picks it up
 automatically.
+
+## License
+
+DB House is released under the [MIT License](LICENSE).
+Copyright (c) 2026 Md Nazmul Sakib.
