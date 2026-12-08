@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.m_n_sakib_dev.DBHouse</id>
+  <name>DB House</name>
+  <summary>Local development databases with one click</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <!-- TODO: set project_license once a license is chosen -->
+  <developer id="io.github.m_n_sakib_dev">
+    <name>m-n-sakib-dev</name>
+  </developer>
+  <description>
+    <p>
+      DB House is a lightweight manager for the databases you use while developing.
+      Pick a database and a version, click Install, and it is running.
+      Nothing is downloaded until you add it.
+    </p>
+    <ul>
+      <li>PostgreSQL, MySQL, MariaDB, Redis, MongoDB and Elasticsearch</li>
+      <li>Several versions side by side, each on its own port</li>
+      <li>Start and stop with one click; change the port at any time</li>
+      <li>Per-database memory limit and live memory usage</li>
+      <li>Optionally start selected databases when you log in</li>
+    </ul>
+    <p>Each database runs in its own Docker container. Docker must be installed.</p>
+  </description>
+  <launchable type="desktop-id">io.github.m_n_sakib_dev.DBHouse.desktop</launchable>
+  <url type="homepage">https://github.com/m-n-sakib-dev/db-house</url>
+  <url type="bugtracker">https://github.com/m-n-sakib-dev/db-house/issues</url>
+  <categories>
+    <category>Development</category>
+    <category>Database</category>
+  </categories>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-09">
+      <description><p>First release.</p></description>
+    </release>
+  </releases>
+</component>

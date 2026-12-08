@@ -1,0 +1,11 @@
+# Changelog
+
+## 0.1.0 (2026-12-09)
+
+First release.
+
+- Install, start, stop and remove PostgreSQL, MySQL, MariaDB, Redis, MongoDB and Elasticsearch
+- Choose the version, port, password and memory limit for each database
+- Live memory usage for each database, the Docker engine and the app
+- Start selected databases on login
+- Copy the connection URL

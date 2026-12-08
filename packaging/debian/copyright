@@ -1,0 +1,8 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: DB House
+Source: https://github.com/m-n-sakib-dev/db-house
+
+Files: *
+Copyright: 2026 DB House contributors
+License: TBD
+ The license has not been chosen yet. Replace this before the first public release.

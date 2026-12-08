@@ -1,0 +1,7 @@
+#!/bin/sh
+set -e
+
+# Remove the bytecode created by postinst; dpkg does not know about it.
+find /usr/share/dbhouse -name '__pycache__' -type d -prune -exec rm -rf {} + 2>/dev/null || true
+
+exit 0

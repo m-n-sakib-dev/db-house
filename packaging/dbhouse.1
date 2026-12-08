@@ -1,0 +1,27 @@
+.TH DBHOUSE 1 "December 2026" "DB House 0.1.0" "User Commands"
+.SH NAME
+dbhouse \- local development databases with one click
+.SH SYNOPSIS
+.B dbhouse
+[\fB\-\-autostart\fR]
+[\fB\-\-version\fR]
+.SH DESCRIPTION
+DB House is a desktop app for running PostgreSQL, MySQL, MariaDB, Redis,
+MongoDB and Elasticsearch on your machine. Each database runs in its own
+Docker container.
+.PP
+Without options, it opens the main window.
+.SH OPTIONS
+.TP
+.B \-\-autostart
+Start the databases marked "Start on login", then exit without opening a window.
+.TP
+.B \-\-version
+Print the version and exit.
+.SH FILES
+.TP
+.I ~/.config/dbhouse/config.json
+Your databases and settings.
+.SH NOTES
+Databases keep running after the window is closed. Stop them from the app,
+or with \fBdocker stop dbhouse\-\fIname\fR.

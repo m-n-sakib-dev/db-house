@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3584e4"/>
+      <stop offset="1" stop-color="#1c5fb8"/>
+    </linearGradient>
+    <linearGradient id="db" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#deddda"/>
+    </linearGradient>
+  </defs>
+  <!-- house -->
+  <path d="M64 10 L118 56 Q121 59 117 62 L108 62 L108 110 Q108 118 100 118 L28 118 Q20 118 20 110 L20 62 L11 62 Q7 59 10 56 Z"
+        fill="url(#bg)"/>
+  <!-- database cylinder -->
+  <g transform="translate(64 0)">
+    <path d="M-26 58 L-26 98 A26 9 0 0 0 26 98 L26 58" fill="url(#db)"/>
+    <ellipse cx="0" cy="58" rx="26" ry="9" fill="#ffffff"/>
+    <path d="M-26 72 A26 9 0 0 0 26 72" fill="none" stroke="#99c1f1" stroke-width="3"/>
+    <path d="M-26 85 A26 9 0 0 0 26 85" fill="none" stroke="#99c1f1" stroke-width="3"/>
+    <circle cx="16" cy="78" r="2.5" fill="#2ec27e"/>
+    <circle cx="16" cy="91" r="2.5" fill="#2ec27e"/>
+  </g>
+</svg>

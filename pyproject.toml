@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dbhouse"
+dynamic = ["version"]
+description = "Install, start and stop local development databases with one click"
+readme = "README.md"
+requires-python = ">=3.10"
+keywords = ["database", "docker", "postgresql", "mysql", "redis", "mongodb", "gtk"]
+classifiers = [
+    "Environment :: X11 Applications :: GTK",
+    "Intended Audience :: Developers",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Database",
+]
+# PyGObject is normally provided by the distribution (python3-gi), not pip.
+dependencies = []
+
+[project.scripts]
+dbhouse = "dbhouse.main:main"
+
+[project.urls]
+Homepage = "https://github.com/m-n-sakib-dev/db-house"
+Issues = "https://github.com/m-n-sakib-dev/db-house/issues"
+
+[tool.setuptools.dynamic]
+version = { attr = "dbhouse.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"dbhouse.ui" = ["*.css"]

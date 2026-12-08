@@ -1,0 +1,18 @@
+Package: dbhouse
+Version: @VERSION@
+Section: database
+Priority: optional
+Architecture: all
+Maintainer: @MAINTAINER@
+Installed-Size: @INSTALLED_SIZE@
+Depends: python3 (>= 3.10), python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1 (>= 1.5), pkexec | policykit-1, docker.io | docker-ce
+Homepage: https://github.com/m-n-sakib-dev/db-house
+Description: local development databases with one click
+ DB House is a lightweight desktop app for running development databases
+ on your machine: PostgreSQL, MySQL, MariaDB, Redis, MongoDB and
+ Elasticsearch.
+ .
+ Pick a database and a version, click Install, and it is running. Each
+ database runs in its own Docker container with its own port and memory
+ limit. Start, stop and change the port with one click, see how much memory
+ each database uses, and choose which databases start when you log in.

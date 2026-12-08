@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=DB House
+GenericName=Database Manager
+Comment=Install, start and stop local development databases
+Exec=dbhouse
+Icon=io.github.m_n_sakib_dev.DBHouse
+Terminal=false
+Categories=Development;Database;
+Keywords=database;postgres;postgresql;mysql;mariadb;redis;mongodb;elasticsearch;docker;
+StartupNotify=true
+StartupWMClass=io.github.m_n_sakib_dev.DBHouse
