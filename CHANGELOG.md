@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Fix a blank app icon right after installing the .deb on GNOME
+- Ship PNG icons (32 to 512 px) next to the SVG icon
+
 ## 0.1.0 (2026-12-09)
 
 First release.

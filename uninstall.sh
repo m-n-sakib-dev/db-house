@@ -14,6 +14,7 @@ rm -f  "$PREFIX/bin/dbhouse" \
        "$PREFIX/share/metainfo/$APP_ID.metainfo.xml" \
        "$PREFIX/share/icons/hicolor/scalable/apps/$APP_ID.svg" \
        "$PREFIX/share/icons/hicolor/symbolic/apps/$APP_ID-symbolic.svg" \
+       "$PREFIX"/share/icons/hicolor/*x*/apps/"$APP_ID.png" \
        "${XDG_CONFIG_HOME:-$HOME/.config}/autostart/$APP_ID.Autostart.desktop"
 update-desktop-database "$PREFIX/share/applications" >/dev/null 2>&1 || true
 

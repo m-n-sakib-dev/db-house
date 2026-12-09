@@ -42,6 +42,10 @@ install -m 644 "$ROOT/data/icons/hicolor/scalable/apps/$APP_ID.svg" \
                "$P/usr/share/icons/hicolor/scalable/apps/"
 install -m 644 "$ROOT/data/icons/hicolor/symbolic/apps/$APP_ID-symbolic.svg" \
                "$P/usr/share/icons/hicolor/symbolic/apps/"
+for png in "$ROOT"/data/icons/hicolor/*x*/apps/"$APP_ID.png"; do
+  size="$(basename "$(dirname "$(dirname "$png")")")"
+  install -D -m 644 "$png" "$P/usr/share/icons/hicolor/$size/apps/$APP_ID.png"
+done
 
 install -m 644 "$ROOT/packaging/debian/copyright" "$P/usr/share/doc/$PKG/copyright"
 gzip -9n < "$ROOT/packaging/debian/changelog" > "$P/usr/share/doc/$PKG/changelog.gz"

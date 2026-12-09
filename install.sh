@@ -54,6 +54,10 @@ sed "s|^Exec=dbhouse|Exec=$BIN_DIR/dbhouse|" "$SRC/data/$APP_ID.desktop" > "$APP
 install -m 644 "$SRC/data/$APP_ID.metainfo.xml" "$META_DIR/"
 install -m 644 "$SRC/data/icons/hicolor/scalable/apps/$APP_ID.svg" "$ICON_DIR/scalable/apps/"
 install -m 644 "$SRC/data/icons/hicolor/symbolic/apps/$APP_ID-symbolic.svg" "$ICON_DIR/symbolic/apps/"
+for png in "$SRC"/data/icons/hicolor/*x*/apps/"$APP_ID.png"; do
+  size="$(basename "$(dirname "$(dirname "$png")")")"
+  install -D -m 644 "$png" "$ICON_DIR/$size/apps/$APP_ID.png"
+done
 
 update-desktop-database "$APPS_DIR" >/dev/null 2>&1 || true
 gtk-update-icon-cache -q -t "$ICON_DIR" >/dev/null 2>&1 || true

@@ -4,6 +4,18 @@ set -e
 if [ "$1" = "configure" ]; then
     # Precompile the Python modules so the app starts faster.
     python3 -m compileall -q /usr/share/dbhouse/dbhouse >/dev/null 2>&1 || true
+
+    # Refresh the icon cache now instead of waiting for the dpkg trigger, then
+    # touch the launcher so the desktop reloads it and picks up the icon.
+    # Otherwise GNOME Shell can look up the icon before the cache knows it and
+    # show a blank icon until the next login.
+    if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+        gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor >/dev/null 2>&1 || true
+    fi
+    touch /usr/share/applications/io.github.m_n_sakib_dev.DBHouse.desktop 2>/dev/null || true
+    if command -v update-desktop-database >/dev/null 2>&1; then
+        update-desktop-database -q /usr/share/applications >/dev/null 2>&1 || true
+    fi
 fi
 
 exit 0
