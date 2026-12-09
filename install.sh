@@ -60,7 +60,11 @@ for png in "$SRC"/data/icons/hicolor/*x*/apps/"$APP_ID.png"; do
 done
 
 update-desktop-database "$APPS_DIR" >/dev/null 2>&1 || true
-gtk-update-icon-cache -q -t "$ICON_DIR" >/dev/null 2>&1 || true
+# Only refresh a cache that already exists. Creating one in ~/.local would make
+# it stale (and hide the icon) as soon as these files are removed.
+if [ -f "$ICON_DIR/icon-theme.cache" ]; then
+  gtk-update-icon-cache -q -t -f "$ICON_DIR" >/dev/null 2>&1 || true
+fi
 
 # Keep an existing "Start on login" entry pointing at the new location.
 AUTOSTART="${XDG_CONFIG_HOME:-$HOME/.config}/autostart/$APP_ID.Autostart.desktop"

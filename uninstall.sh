@@ -17,6 +17,11 @@ rm -f  "$PREFIX/bin/dbhouse" \
        "$PREFIX"/share/icons/hicolor/*x*/apps/"$APP_ID.png" \
        "${XDG_CONFIG_HOME:-$HOME/.config}/autostart/$APP_ID.Autostart.desktop"
 update-desktop-database "$PREFIX/share/applications" >/dev/null 2>&1 || true
+# Rebuild the icon cache so it no longer lists the removed icons. A stale cache
+# here hides the icon of a DB House installed from the .deb.
+if [ -f "$PREFIX/share/icons/hicolor/icon-theme.cache" ]; then
+  gtk-update-icon-cache -q -t -f "$PREFIX/share/icons/hicolor" >/dev/null 2>&1 || true
+fi
 
 echo "DB House was removed."
 echo "Kept: settings in ~/.config/dbhouse and your databases in Docker."
