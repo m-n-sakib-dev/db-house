@@ -1,6 +1,8 @@
 """One database in the list: status, memory, start/stop and its settings."""
 from __future__ import annotations
 
+import dataclasses
+
 from typing import TYPE_CHECKING
 
 from gi.repository import Adw, Gdk, GObject, Gtk
@@ -8,7 +10,7 @@ from gi.repository import Adw, Gdk, GObject, Gtk
 from dbhouse import docker
 from dbhouse.docker import ContainerInfo, Result
 from dbhouse.engines import ENGINES
-from dbhouse.ui.async_utils import run_in_background
+from dbhouse.ui.async_utils import on_main_thread, run_in_background
 from dbhouse.utils import format_bytes, port_is_free
 
 if TYPE_CHECKING:
@@ -53,6 +55,12 @@ class InstanceRow(Adw.ExpanderRow):
         self.autostart_row.connect("notify::active", self._on_autostart)
         self.add_row(self.autostart_row)
 
+        self.postgis_row = Adw.ActionRow(title="PostGIS")
+        self.postgis_button = self._button("Enable", self._on_enable_postgis)
+        self.postgis_row.add_suffix(self.postgis_button)
+        self.postgis_row.set_visible(ENGINES[inst.engine].supports_postgis)
+        self.add_row(self.postgis_row)
+
         self.url_row = Adw.ActionRow(title="Connection URL", subtitle_selectable=True)
         copy = Gtk.Button(icon_name="edit-copy-symbolic", valign=Gtk.Align.CENTER,
                           tooltip_text="Copy", css_classes=["flat"])
@@ -90,7 +98,8 @@ class InstanceRow(Adw.ExpanderRow):
         self.running = state == "running"
         if status is None:
             status = {"running": "Running", "missing": "Not created"}.get(state, "Stopped")
-        self.set_subtitle(f"{engine.title} {inst.version}  ·  Port {inst.port}  ·  {status}")
+        title = f"{engine.title} {inst.version}" + (" + PostGIS" if inst.postgis else "")
+        self.set_subtitle(f"{title}  ·  Port {inst.port}  ·  {status}")
 
         for css in ("running", "stopped", "busy"):
             self.dot.remove_css_class(css)
@@ -104,6 +113,9 @@ class InstanceRow(Adw.ExpanderRow):
         self.spinner.set_visible(self.busy)
         self.spinner.set_spinning(self.busy)
         self.url_row.set_subtitle(self.connection_url())
+        self.postgis_row.set_subtitle("Installed" if inst.postgis else "Not installed. Your data is kept when you enable it.")
+        self.postgis_button.set_visible(not inst.postgis)
+        self.postgis_button.set_sensitive(not self.busy)
 
     def set_busy(self, status: str) -> None:
         self.busy = True
@@ -135,7 +147,11 @@ class InstanceRow(Adw.ExpanderRow):
                     return res
             if not port_is_free(inst.port):
                 return Result(False, f"Port {inst.port} is already in use by another program")
-            return docker.start(name)
+            res = docker.start(name)
+            if res.ok and inst.postgis:
+                # Idempotent; finishes the setup if an earlier enable was interrupted.
+                res = docker.create_postgis_extension(name)
+            return res
 
         run_in_background(work, self._finish)
 
@@ -167,6 +183,55 @@ class InstanceRow(Adw.ExpanderRow):
             return docker.start(name)
 
         run_in_background(work, self._finish)
+
+    def _on_enable_postgis(self, _button) -> None:
+        inst = self.instance
+        if inst.postgis:
+            return
+        name = self.name
+        self.set_busy("Preparing PostGIS…")
+
+        def progress(text: str) -> None:
+            on_main_thread(lambda: self.set_busy(text))
+
+        new = dataclasses.replace(inst, postgis=True)
+
+        def mark_enabled() -> None:
+            inst.postgis = True
+            self.window.config.save()
+
+        def work() -> Result:
+            res = docker.ensure_running()
+            if not res.ok:
+                return res
+            # Download first; the database is not touched if this fails.
+            if not docker.has_image(new):
+                progress("Downloading PostGIS…")
+                res = docker.pull_image(new, lambda line: progress("Downloading… " + line[-60:]))
+                if not res.ok:
+                    return Result(False, res.message or "Download failed")
+            on_main_thread(mark_enabled)
+            # Recreate the container on the PostGIS image. The data volume is kept.
+            progress("Enabling PostGIS…")
+            if name in docker.list_containers():
+                docker.remove(name, delete_data=False)
+            res = docker.create(name, new)
+            if not res.ok:
+                return res
+            if not port_is_free(new.port):
+                return Result(False, f"PostGIS installed. Port {new.port} is busy, so it was not started")
+            res = docker.start(name)
+            if not res.ok:
+                return res
+            res = docker.create_postgis_extension(name)
+            return res if not res.ok else Result(True, "PostGIS enabled")
+
+        def done(res: Result) -> None:
+            self.busy = False
+            self.window.show_toast(res.message)
+            self.window.refresh()
+
+        run_in_background(work, done)
 
     def _on_apply_memory(self, _button) -> None:
         memory = int(self.memory_row.get_value())

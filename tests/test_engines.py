@@ -24,6 +24,12 @@ class EngineCatalogTest(unittest.TestCase):
         self.assertEqual(pg.data_path("17"), "/var/lib/postgresql/data")
         self.assertEqual(pg.data_path("18"), "/var/lib/postgresql")
 
+    def test_only_postgres_offers_postgis(self):
+        self.assertEqual([k for k in ENGINE_KEYS if ENGINES[k].supports_postgis], ["postgres"])
+        pg = ENGINES["postgres"]
+        for v in pg.versions:
+            self.assertEqual(pg.postgis_image(v), f"postgis/postgis:{v}-3.7")
+
     def test_connection_urls(self):
         self.assertEqual(ENGINES["postgres"].connection_url(5433, "pw"),
                          "postgresql://postgres:pw@127.0.0.1:5433/postgres")

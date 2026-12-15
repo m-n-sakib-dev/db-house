@@ -26,6 +26,7 @@ class Instance:
     memory: int
     password: str = ""
     autostart: bool = False
+    postgis: bool = False
 
 
 class Config:

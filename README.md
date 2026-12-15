@@ -12,6 +12,8 @@ until you add it, and nothing runs until you start it.
 - **Six databases:** PostgreSQL, MySQL, MariaDB, Redis, MongoDB, Elasticsearch
 - **Any mix of versions:** run MySQL 5.7 and 8.4 side by side on different ports
 - **One-click start and stop**, with a live status indicator
+- **PostGIS** for PostgreSQL: turn it on when you add the database, or click
+  **Enable** on an existing one. Your data is kept.
 - **Change the port** at any time. Your data is kept.
 - **Memory limit per database**, plus live memory usage for each database,
   the Docker engine and the app itself

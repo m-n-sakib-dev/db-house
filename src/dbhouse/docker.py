@@ -7,6 +7,7 @@ import os
 import re
 import shutil
 import subprocess
+import time
 from dataclasses import dataclass
 
 from dbhouse.config import Instance
@@ -130,7 +131,10 @@ def list_containers() -> dict[str, ContainerInfo]:
 
 
 def image_ref(inst: Instance) -> str:
-    return f"{ENGINES[inst.engine].image}:{inst.version}"
+    e = ENGINES[inst.engine]
+    if inst.postgis and e.postgis_image:
+        return e.postgis_image(inst.version)
+    return f"{e.image}:{inst.version}"
 
 
 def has_image(inst: Instance) -> bool:
@@ -189,6 +193,32 @@ def remove(name: str, delete_data: bool) -> Result:
         rc, out = run(["docker", "volume", "rm", volume_name(name)], 60)
         if rc != 0 and "no such volume" not in out.lower():
             return Result(False, out)
+    return Result(True)
+
+
+def wait_for_postgres(name: str, timeout: int = 90) -> bool:
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        # TCP check: the temporary server used during first-time setup listens on the socket only.
+        if run(["docker", "exec", container_name(name), "pg_isready", "-h", "127.0.0.1", "-U", "postgres"],
+               10)[0] == 0:
+            return True
+        time.sleep(1)
+    return False
+
+
+def create_postgis_extension(name: str) -> Result:
+    """Enable PostGIS in the ``postgres`` database and in template1 (so new databases get it too).
+
+    New PostGIS containers do this on first start; this covers existing data switched to PostGIS.
+    """
+    if not wait_for_postgres(name):
+        return Result(False, "PostgreSQL did not become ready in time")
+    for db in ("postgres", "template1"):
+        rc, out = run(["docker", "exec", container_name(name), "psql", "-U", "postgres", "-d", db,
+                       "-v", "ON_ERROR_STOP=1", "-c", "CREATE EXTENSION IF NOT EXISTS postgis;"], 60)
+        if rc != 0:
+            return Result(False, out or "Could not enable PostGIS")
     return Result(True)
 
 

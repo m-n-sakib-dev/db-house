@@ -24,6 +24,12 @@ class Engine:
     default_password: str = ""
     supports_password: bool = True
     url_template: str = ""
+    # Image to use instead of ``image`` when PostGIS is on (None: PostGIS not offered).
+    postgis_image: Callable[[str], str] | None = None
+
+    @property
+    def supports_postgis(self) -> bool:
+        return self.postgis_image is not None
 
     def connection_url(self, port: int, password: str) -> str:
         url = self.url_template.format(pw=password or self.default_password, port=port)
@@ -44,6 +50,8 @@ ENGINES: dict[str, Engine] = {e.key: e for e in [
         env=lambda pw: {"POSTGRES_PASSWORD": pw or "postgres"},
         default_password="postgres",
         url_template="postgresql://postgres:{pw}@127.0.0.1:{port}/postgres",
+        # Same Debian base as the official image, so the data stays compatible.
+        postgis_image=lambda v: f"postgis/postgis:{v}-3.7",
     ),
     Engine(
         key="mysql", title="MySQL", image="mysql",

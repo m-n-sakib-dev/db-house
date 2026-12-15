@@ -15,6 +15,12 @@ class CreateArgsTest(unittest.TestCase):
         self.assertIn(docker.LABEL, args)
         self.assertEqual(args[-1], "postgres:17")
 
+    def test_postgis_uses_postgis_image_and_same_data_path(self):
+        args = docker.create_args("geo", Instance("postgres", "18", 5432, 512, "pw", postgis=True))
+        self.assertEqual(args[-1], "postgis/postgis:18-3.7")
+        self.assertIn("dbhouse-geo-data:/var/lib/postgresql", args)
+        self.assertIn("POSTGRES_PASSWORD=pw", args)
+
     def test_redis_password_goes_to_command(self):
         args = docker.create_args("cache", Instance("redis", "7.4", 6380, 128, "pw"))
         image = args.index("redis:7.4")

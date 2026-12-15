@@ -36,9 +36,11 @@ class AddDatabaseDialog(Adw.Dialog):
         self.password_row = Adw.PasswordEntryRow(title="Password")
         self.memory_row = Adw.SpinRow.new_with_range(64, 16384, 64)
         self.memory_row.set_title("Memory limit (MB)")
+        self.postgis_row = Adw.SwitchRow(title="PostGIS",
+                                         subtitle="Geographic data: locations, distances, maps")
         self.autostart_row = Adw.SwitchRow(title="Start on login")
         for row in (self.engine_row, self.version_row, self.name_row, self.port_row,
-                    self.password_row, self.memory_row, self.autostart_row):
+                    self.password_row, self.memory_row, self.postgis_row, self.autostart_row):
             group.add(row)
 
         self.engine_row.connect("notify::selected", self._on_engine_changed)
@@ -78,6 +80,9 @@ class AddDatabaseDialog(Adw.Dialog):
         self.password_row.set_text(engine.default_password)
         self.password_row.set_visible(engine.supports_password)
         self.memory_row.set_value(engine.default_memory_mb)
+        self.postgis_row.set_visible(engine.supports_postgis)
+        if not engine.supports_postgis:
+            self.postgis_row.set_active(False)
 
     def _on_install(self, _button) -> None:
         config = self.window.config
@@ -102,6 +107,7 @@ class AddDatabaseDialog(Adw.Dialog):
             memory=int(self.memory_row.get_value()),
             password=self.password_row.get_text() if engine.supports_password else "",
             autostart=self.autostart_row.get_active(),
+            postgis=engine.supports_postgis and self.postgis_row.get_active(),
         )
         self.close()
         self.window.install(name, instance)

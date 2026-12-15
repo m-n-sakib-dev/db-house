@@ -259,7 +259,11 @@ class MainWindow(Adw.ApplicationWindow):
             if not port_is_free(instance.port):
                 return Result(True, f"Installed, but port {instance.port} is busy, so it was not started")
             progress("Starting…")
-            return docker.start(name)
+            res = docker.start(name)
+            if res.ok and instance.postgis:
+                progress("Enabling PostGIS…")
+                res = docker.create_postgis_extension(name)
+            return res
 
         def done(res: Result) -> None:
             row.busy = False
