@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 (2026-12-16)
+
+- PostgreSQL: optional PostGIS. Turn it on when adding a database, or enable it on an
+  existing one (the data is kept). Uses the `postgis/postgis` image and creates the
+  `postgis` extension in the `postgres` database and in `template1`.
+
 ## 0.1.1 (2026-12-09)
 
 - Fix a blank app icon right after installing the .deb on GNOME

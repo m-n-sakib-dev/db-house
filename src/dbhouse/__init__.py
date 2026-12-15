@@ -1,6 +1,6 @@
 """DB House: a lightweight desktop manager for local development databases on Linux."""
 
-__version__ = "0.1.1"
+__version__ = "0.2.0"
 
 APP_ID = "io.github.m_n_sakib_dev.DBHouse"
 APP_NAME = "DB House"

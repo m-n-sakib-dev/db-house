@@ -35,6 +35,9 @@
   </requires>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.2.0" date="2026-12-16">
+      <description><p>PostgreSQL databases can now include PostGIS.</p></description>
+    </release>
     <release version="0.1.1" date="2026-12-09">
       <description><p>Fixes a blank app icon after installing.</p></description>
     </release>
